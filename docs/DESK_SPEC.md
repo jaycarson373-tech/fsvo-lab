@@ -85,3 +85,4 @@ Runs on Jay's PC first (localhost). Testnet and paper until Jay says go. Nothing
 - The FSVO and Crayons Pine sources (TradingView: indicator settings → {} icon), or their exact names and authors.
 - Does Jay have a TradingView plan with webhooks?
 - oragami.tech: what it is and its points system (check in Jay's browser).
+- Study @givenoxbt and @cryppimagic on X (in Jay's logged-in Chrome): what they track, how they break down income (funding arb, comps, points, airdrops), their tools and post formats. Fold the useful ideas into the Overview, Ledger and Posts pages.
