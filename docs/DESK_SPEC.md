@@ -10,6 +10,15 @@ Runs on Jay's PC first (localhost). Testnet and paper until Jay says go. Nothing
 - Bots trade through API/agent keys. Browsers are only for logins, key creation and things with no API.
 - Claude (in Claude Code with Chrome) is the operator: it reads Discord/X/venue pages, runs bug tests, and drafts posts. It never posts or approves wallet popups itself.
 
+## Start from what already exists (don't rebuild)
+
+Codex already built most of the engine in Oct–Nov 2026. Build Funding God on top of it:
+- **github.com/jaycarson373-tech/perpbot** (Python, Railway): funding_arb, spread_arb, market_maker (post-only, FSVZO skew, never trades against Jay's own accounts), signals (FSVZO dots per timeframe, TradingView alerts); 50-account strategy grid; daily leaderboard with P&L, volume, points, points per $1k and cost per point per account, engine and venue; weekly optimizer; one risk desk (caps, daily loss limit, kill switch). Venues: Pacifica, Imperial, Lighter, Extended, Nado, Perpl, RISEx; Variational data only. The real indicator is in `perpbot/fsvzo.py`.
+- **github.com/jaycarson373-tech/suff-arb** ("Sufficient Arbitrage"): password-protected dashboard, funding research, paper strategies, points tracking, API/MCP. Plus `suff-arb-monitor` (hourly scheduler), `suff-arb-strategy-worker` (FSVZO signal bridge), `arb-points-research` (points economics), `arbidex`, `AutoArb`.
+- The indicator is **FSVZO** (Fourier Smoothed Volume Zone Oscillator): Fourier low-pass on close, Volume Zone Oscillator on it, EMA smoothing, Ehlers white-noise gate; states strong_bull / bull / bear / strong_bear / overbought (≥40) / oversold (≤-40) / neutral; zones 15 / 40 / 60. This repo's `src/fsvo.ts` is a WaveTrend stand-in and must be replaced with a port of `perpbot/fsvzo.py`, then the backtests rerun.
+
+First job: clone perpbot and suff-arb, run suff-arb's dashboard locally so Jay can see it, list what each page and engine already does against the pages below, and only build what's missing. One front end (this spec) over perpbot's engines.
+
 ## Pages
 
 1. **Overview**
@@ -82,7 +91,7 @@ Runs on Jay's PC first (localhost). Testnet and paper until Jay says go. Nothing
 ## Open questions for Jay
 
 - Exact venue list and which have API/agent keys (Claude researches this first; results in docs/APIS.md).
-- The FSVO and Crayons Pine sources (TradingView: indicator settings → {} icon), or their exact names and authors.
+- The Crayons Pine source and the FSVZO Pine source (to confirm perpbot's port matches TradingView) (TradingView: indicator settings → {} icon), or their exact names and authors.
 - Does Jay have a TradingView plan with webhooks?
 - oragami.tech: what it is and its points system (check in Jay's browser).
 - Study @givenoxbt and @cryppimagic on X (in Jay's logged-in Chrome): what they track, how they break down income (funding arb, comps, points, airdrops), their tools and post formats. Fold the useful ideas into the Overview, Ledger and Posts pages.
