@@ -1,0 +1,17 @@
+{
+  "name": "fsvo-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "backtest": "tsx src/backtest.ts",
+    "forward": "tsx src/forward.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.19",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
