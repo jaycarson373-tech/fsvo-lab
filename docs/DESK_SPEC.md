@@ -38,7 +38,26 @@ Runs on Jay's PC first (localhost). Testnet and paper until Jay says go. Nothing
    - Every income and expense line with a source tag (funding, trade PnL, fee, prize, airdrop, bounty, deposit, withdrawal, gas). This is what the Overview breakdown sums. CSV export.
 8. **Posts**
    - Each evening, drafts 3 X posts from the day's real numbers, plus a weekly and monthly recap with a breakdown chart image (same look as the Overview bars). Formats: "made $X today, no directional trades: funding $A, comps $B, points $C"; one-trade breakdown (pair, venues, rates, size, funding collected); tool/screenshot post; lesson-learned post. Drafts only. Jay posts.
-9. **Settings**
+9. **Wallet detail** (replaces the Google Sheet)
+   - Per wallet (W01–W10): total PnL, PnL per venue, PnL per strategy, points per venue per week, capital deployed, fees, funding, drawdown.
+   - Strategy history: which strategy and config ran on each account and when, with the result of each run, so we can see what worked where.
+10. **Cost per point & optimisation**
+   - Points per week per account and venue.
+   - Cost per point = (fees + funding paid + slippage + trading losses − trading gains − funding earned − rebates) ÷ points. Negative means we were paid to farm. Show the breakdown of each component per account and venue.
+   - Optimisation score 0–100 per account, venue and overall: cost per point vs target (≤ 0 scores highest), points per $ of capital, drawdown, and how much of the allocation is actually working.
+   - **Weekly optimiser** (every Monday, or on demand): ranks every account × venue × strategy, proposes moves (shift capital, switch strategy, change sizes, pause losers) and shows the before/after projection. Applies only when Jay approves. Goal: cost per point ≤ 0 everywhere.
+   - **Mode per venue:** *Profit* (target cost per point < 0) or *Volume boost* (Jay sets a weekly fee budget, e.g. $50, to push volume and OI on a venue; the app tracks the marginal cost of each extra point and stops at the budget).
+11. **Spread arb**
+   - Same coin, different venues: executable price spread from bid/ask after both sides' fees and slippage at size; alerts; paper/testnet execution; history of captured spreads.
+12. **Market making tool**
+   - Quote both sides around mid on chosen venues and markets: spread, size, levels, inventory limit, cancel/replace cadence, post-only, maker-rebate capture (REAL testnet shows a −0.005% maker rebate).
+   - Skew quotes with signals: FSVO and Crayons multi-timeframe confluence lean the quotes toward the trend and pull the side that's against it.
+   - **Self-trade prevention across ALL of Jay's accounts is mandatory:** a quote from one account must never be able to match an order from another of Jay's accounts (venues don't allow self-trading). Check every quote against all open orders of every account before sending.
+   - Shows PnL split into spread captured, rebates, inventory PnL and fees, plus volume, maker share and points earned.
+13. **Signals lab (FSVO + Crayons)**
+   - Implement both indicators exactly from their Pine sources, then study them across 1m–4h: how often each timeframe flips, how long each state lasts, forward returns after each state and combination.
+   - Find confluence rules that are profitable after costs (directional), and which signal states make market-making quotes safest (skew/pause rules). Out-of-sample checks only.
+14. **Settings**
    - API/agent keys per account: entered once, stored encrypted on disk, never shown again, never logged, never committed. Withdraw-capable keys refused.
    - Risk: max size per account, max open positions, daily loss cap per account and global, global kill switch (on every page).
 
@@ -56,12 +75,13 @@ Runs on Jay's PC first (localhost). Testnet and paper until Jay says go. Nothing
 1. **Tracker, read-only.** Accounts grid from the sheet, manual ledger entries, Overview breakdown, public funding board for 3+ venues. No keys.
 2. **Funding board + backtest** across all venues with public data; alerts.
 3. **Paper trading.** FSVO runners and funding-arb pairs on paper with live data; results on the FSVO and Funding pages.
-4. **Testnet execution** through agent keys on venues that have testnets (REAL, Pacifica, TxFlow, RISEx, Variational). Bug-hunt logging built in: every order logs sent / expected / actual.
-5. **Live, small.** Only for strategies with positive results after fees over 100+ paper/testnet trades, only after Jay's explicit go, with caps.
+4. **Signals lab + market making on paper.** FSVO/Crayons study, MM tool on paper with live books, optimiser running weekly on paper results.
+5. **Testnet execution** through agent keys on venues that have testnets (REAL, Pacifica, TxFlow, RISEx, Variational). Bug-hunt logging built in: every order logs sent / expected / actual.
+6. **Live, small.** Only for strategies with positive results after fees over 100+ paper/testnet trades, only after Jay's explicit go, with caps.
 
 ## Open questions for Jay
 
 - Exact venue list and which have API/agent keys (Claude researches this first; results in docs/APIS.md).
-- The FSVO Pine source (TradingView: indicator settings → {} icon), or its name.
+- The FSVO and Crayons Pine sources (TradingView: indicator settings → {} icon), or their exact names and authors.
 - Does Jay have a TradingView plan with webhooks?
 - oragami.tech: what it is and its points system (check in Jay's browser).
