@@ -17,6 +17,8 @@ Codex already built most of the engine in Oct–Nov 2026. Build Funding God on t
 - **github.com/jaycarson373-tech/suff-arb** ("Sufficient Arbitrage"): password-protected dashboard, funding research, paper strategies, points tracking, API/MCP. Plus `suff-arb-monitor` (hourly scheduler), `suff-arb-strategy-worker` (FSVZO signal bridge), `arb-points-research` (points economics), `arbidex`, `AutoArb`.
 - The indicator is **FSVZO** (Fourier Smoothed Volume Zone Oscillator): Fourier low-pass on close, Volume Zone Oscillator on it, EMA smoothing, Ehlers white-noise gate; states strong_bull / bull / bear / strong_bear / overbought (≥40) / oversold (≤-40) / neutral; zones 15 / 40 / 60. This repo's `src/fsvo.ts` is a WaveTrend stand-in and must be replaced with a port of `perpbot/fsvzo.py`, then the backtests rerun.
 
+**Decision: combine them.** suff-arb (Next.js, deployed at confluence-fsvo.vercel.app, private desk at /desk behind the owner password) becomes the front end: it already has overview, arbitrage, FSVO + Crayon confluence, alerts, rewards & farms (points ledger), competition tracker, account roster, carry receipts, paper desks, connections for 10 venues and an execution lab, plus a /api/v1 + MCP research API and a Telegram bot. perpbot (Python, Railway) becomes the engine: real (testnet first) execution on 7 venues, the 50-account grid, risk desk, daily leaderboard with cost per point and the weekly optimizer. Wire suff-arb pages to perpbot's /status JSON (read-only) and add what's missing: per-wallet PnL and strategy history, cost-per-point breakdown + optimisation score, optimiser proposals with approve/apply, market-making page, volume-boost mode with a fee budget, spread-arb page, and the Posts page.
+
 First job: clone perpbot and suff-arb, run suff-arb's dashboard locally so Jay can see it, list what each page and engine already does against the pages below, and only build what's missing. One front end (this spec) over perpbot's engines.
 
 ## Pages
@@ -91,7 +93,7 @@ First job: clone perpbot and suff-arb, run suff-arb's dashboard locally so Jay c
 ## Open questions for Jay
 
 - Exact venue list and which have API/agent keys (Claude researches this first; results in docs/APIS.md).
-- The Crayons Pine source and the FSVZO Pine source (to confirm perpbot's port matches TradingView) (TradingView: indicator settings → {} icon), or their exact names and authors.
+- "Crayons" is the Crayon indicator suff-arb already pairs with FSVO on /desk/confluence; still need its Pine source, and the FSVZO Pine source (to confirm perpbot's port matches TradingView) (TradingView: indicator settings → {} icon), or their exact names and authors.
 - Does Jay have a TradingView plan with webhooks?
 - oragami.tech: what it is and its points system (check in Jay's browser).
 - Study @givenoxbt and @cryppimagic on X (in Jay's logged-in Chrome): what they track, how they break down income (funding arb, comps, points, airdrops), their tools and post formats. Fold the useful ideas into the Overview, Ledger and Posts pages.
