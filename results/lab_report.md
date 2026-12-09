@@ -1,6 +1,6 @@
 # FSVZO strategy lab
 
-Run 2026-12-09 18:37 UTC · coins BTC, ETH, SOL (Binance USD-M perps, 1m tape) · 2025-12-01 → 2026-12-08
+Run 2026-12-09 19:13 UTC · coins BTC, ETH, SOL (Binance USD-M perps, 1m tape) · 2025-12-01 → 2026-12-08
 
 - **Indicator:** `lab/fsvzo.py`, copied unchanged from perpbot (which carried it over unchanged from the FSVO repo). Green dot = strong_bull / bull / oversold, red dot = strong_bear / bear / overbought, grey = noise-gated.
 - **No look-ahead:** higher-timeframe colours are taken only from candles that had already closed. Signals at a candle close, filled at the next open.
@@ -10,7 +10,7 @@ Run 2026-12-09 18:37 UTC · coins BTC, ETH, SOL (Binance USD-M perps, 1m tape) �
 
 ## Findings in plain words
 
-1. **Check first: the code may not match your chart.** On Dec 8 the code's 1h FSVZO bottomed at about -21, while your 1H TradingView screenshot looked closer to -60 at the same low. Compare the values in the sanity-check table at the bottom with TradingView's Data Window. If they differ a lot, every number here describes perpbot's version of FSVZO, not the one on your chart.
+1. **Does the code match your chart?** On **3m, exactly**: with perpbot's default settings (32, 4, 14, 3) it hits the -49.4 label on your Dec 8 screenshot to the decimal, plus the 63.6 top and the dot times. On **1H, no**: your chart is faster (about -61 vs -18 on Dec 8 at 12:00 ET, 91.4 vs 81 on Dec 9). Several faster settings fit your 1H (see `results/calibration.md`). Your indicator probably adjusts its lengths by timeframe. **The verdict below holds under every setting that fits**: rerun with each one, the cascade still loses (-54% to -82% both sides).
 2. **Your cascade (4h green + 1h green → 15m flip) loses money after fees**: -62% OOS trading both sides, 0 of 3 coins up. 54% of entries are false (the 15m line flips back within 3 candles), and those cause 77% of all losses. Average hold is under an hour.
 3. **The problem is the 15m flip, not the filter.** Trades that last 1-3 candles win 2-14% of the time. Trades that last 5+ win 50-96%. Ignoring the opposite dot for the first 5-8 candles helps every time (-62% → -45%), but not enough to make it profitable.
 4. **1m, 3m and 5m entries get destroyed by fees.** 16-90 trades a day at 0.13% round trip each.
