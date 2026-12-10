@@ -16,10 +16,11 @@ import pandas as pd
 
 from .fsvzo import DOT, fsvzo
 
-TF = {"1m": "1min", "3m": "3min", "5m": "5min", "15m": "15min", "1h": "1h", "4h": "4h"}
-TF_MIN = {"1m": 1, "3m": 3, "5m": 5, "15m": 15, "1h": 60, "4h": 240}
-FEE = 0.00045
-SLIP = 0.0002
+TF = {"1m": "1min", "3m": "3min", "5m": "5min", "15m": "15min", "30m": "30min", "1h": "1h", "4h": "4h"}
+TF_MIN = {"1m": 1, "3m": 3, "5m": 5, "15m": 15, "30m": 30, "1h": 60, "4h": 240}
+import os
+FEE = float(os.environ.get("LAB_FEE", "0.00045"))
+SLIP = float(os.environ.get("LAB_SLIP", "0.0002"))
 COLOR = {"green": 1, "red": -1, "grey": 0}
 
 
